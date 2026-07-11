@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TaskChip - Short Editor</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config injected from Style Guidance -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#7b2600",
+                        "on-primary-container": "#c4d2ff",
+                        "on-tertiary-container": "#ffc6b2",
+                        "on-error": "#ffffff",
+                        "primary-container": "#0052cc",
+                        "outline": "#737685",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#faf9ff",
+                        "on-background": "#051a3e",
+                        "on-surface-variant": "#434654",
+                        "on-primary-fixed": "#001848",
+                        "surface-container-low": "#f1f3ff",
+                        "surface-tint": "#0c56d0",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#ccdaff",
+                        "surface-container": "#e9edff",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#cdddff",
+                        "on-tertiary-fixed": "#380d00",
+                        "surface-container-highest": "#d8e2ff",
+                        "tertiary-fixed": "#ffdbcf",
+                        "primary-fixed": "#dae2ff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#812800",
+                        "inverse-on-surface": "#edf0ff",
+                        "surface": "#faf9ff",
+                        "tertiary-container": "#a33500",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#374763",
+                        "primary": "#003d9b",
+                        "secondary": "#4f5f7b",
+                        "surface-container-high": "#e1e8ff",
+                        "secondary-fixed": "#d6e3ff",
+                        "outline-variant": "#c3c6d6",
+                        "surface-variant": "#d8e2ff",
+                        "on-secondary-container": "#51617e",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "tertiary-fixed-dim": "#ffb59b",
+                        "on-secondary-fixed": "#091c35",
+                        "background": "#faf9ff",
+                        "on-primary-fixed-variant": "#0040a2",
+                        "error": "#ba1a1a",
+                        "on-surface": "#051a3e",
+                        "inverse-surface": "#1d3054",
+                        "inverse-primary": "#b2c5ff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#b7c7e8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sidebar-width": "240px",
+                        "space-xs": "0.25rem",
+                        "gutter": "0.75rem",
+                        "layout-margin": "1.25rem",
+                        "space-md": "1rem",
+                        "space-lg": "1.5rem",
+                        "space-sm": "0.5rem"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "label-xs": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-xs": ["11px", {"lineHeight": "12px", "letterSpacing": "0.04em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Utility class to enforce the 4px baseline aesthetic for specific container heights */
+        .dense-input { min-height: 32px; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen overflow-hidden">
+<!-- TopNavBar (JSON Anchor) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-layout-margin h-12 bg-surface-container-lowest border-b border-outline-variant flat no shadows transition-colors duration-200">
+<div class="flex items-center gap-space-md">
+<!-- Mobile Menu Trigger (Visible only on mobile) -->
+<button class="md:hidden text-on-surface-variant hover:bg-surface-container-low p-1 rounded transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="font-headline-sm text-headline-sm font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">task_alt</span>
+                TaskChip Utility
+            </div>
+<!-- Search Bar (on_left) -->
+<div class="hidden md:flex items-center ml-space-lg bg-surface-container-low rounded-lg border border-outline-variant px-space-sm h-8 w-64 focus-within:ring-2 focus-within:ring-primary focus-within:border-primary transition-all">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] mr-2">search</span>
+<input class="bg-transparent border-none outline-none font-body-sm text-body-sm text-on-background w-full placeholder-on-surface-variant/70 p-0 focus:ring-0" placeholder="Search tasks..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="h-8 px-space-md bg-primary text-on-primary rounded font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">add</span>
+                New Task
+            </button>
+<div class="h-6 w-px bg-outline-variant mx-1"></div>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-1.5 rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low p-1.5 rounded-full transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+</button>
+</div>
+</header>
+<div class="flex h-screen pt-12">
+<!-- SideNavBar (JSON Anchor) - Hidden on mobile, fixed on desktop -->
+<aside class="hidden md:flex flex-col fixed left-0 top-12 h-[calc(100vh-48px)] w-sidebar-width p-space-md z-40 bg-surface-container-low border-r border-outline-variant flat no shadows transition-all duration-150 ease-in-out">
+<!-- Header section removed as TopNavBar handles brand, but keeping spacing context -->
+<div class="mb-space-lg px-space-sm flex items-center gap-3">
+<img class="w-8 h-8 rounded border border-outline-variant object-cover" data-alt="A small, professional 32x32 user avatar showing a clean workspace setup with a modern monitor, warm desk lamp, and a plant, minimalist aesthetic, light mode coloring." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc2CzJA1mkDQ9ZDBEmEkx8Aybmn3sm7jdRvIRETn-KJDBgMycZjcjdzMFYeZlGQalr4UNZxwVifjz0TawkSo0VRMHZPtmd3e_FFtQIl3tzEKkdugGJcXeiviF5uXqgQtEo8RIhGeN6FyzHc7bAM6ZNfm5-I3BkNvkzTlulTMkkqcMt0HRqKxteqtayfrIfYzW-X0Z-x6f8ujgy3D_iG-NWfoRhnHfwJA_i2ZXsLzGiQ3JiFi78j6j1f5zSFMZExBJH2osGWinjNIQ"/>
+<div>
+<div class="font-headline-sm text-headline-sm font-bold text-primary">Workspace</div>
+<div class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider">Management Suite</div>
+</div>
+</div>
+<!-- Primary Nav -->
+<nav class="flex flex-col gap-1 flex-1">
+<!-- Inactive Tab -->
+<a class="flex items-center gap-space-sm text-on-surface-variant hover:bg-surface-container-high rounded-xl px-space-sm py-space-xs font-label-md text-label-md transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+                    Operations
+                </a>
+<!-- Inactive Tab -->
+<a class="flex items-center gap-space-sm text-on-surface-variant hover:bg-surface-container-high rounded-xl px-space-sm py-space-xs font-label-md text-label-md transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+                    Settings
+                </a>
+<!-- Active Tab (Editor Context) -->
+<a class="flex items-center gap-space-sm bg-secondary-container text-on-secondary-container rounded-xl px-space-sm py-space-xs border-l-2 border-primary font-label-md text-label-md transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">edit_note</span>
+                    Editor
+                </a>
+</nav>
+<!-- Footer Nav -->
+<div class="mt-auto flex flex-col gap-1 border-t border-outline-variant pt-space-sm">
+<a class="flex items-center gap-space-sm text-on-surface-variant hover:bg-surface-container-high rounded-xl px-space-sm py-space-xs font-label-md text-label-md transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+                    Support
+                </a>
+<a class="flex items-center gap-space-sm text-on-surface-variant hover:bg-surface-container-high rounded-xl px-space-sm py-space-xs font-label-md text-label-md transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">archive</span>
+                    Archive
+                </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[240px] flex items-center justify-center p-layout-margin overflow-y-auto bg-surface-container relative">
+<!-- Compact One Page Task Chip Utility (The Editor Modal/Card) -->
+<section class="w-full max-w-lg bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col relative shadow-[0_2px_8px_-2px_rgba(5,26,62,0.08)]">
+<!-- Unsaved State Feedback Indicator -->
+<div class="absolute top-space-md right-space-md flex items-center gap-1.5 bg-tertiary-container/10 text-tertiary border border-tertiary/20 px-2.5 py-1 rounded-full font-label-xs text-label-xs transition-opacity duration-300">
+<span class="w-1.5 h-1.5 bg-tertiary rounded-full animate-pulse"></span>
+                    Unsaved changes
+                </div>
+<div class="flex items-center gap-3 mb-space-lg">
+<div class="w-8 h-8 rounded bg-primary-container text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">edit_square</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm text-on-background">Edit Task Chip</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Update details and tracking status.</p>
+</div>
+</div>
+<!-- Form -->
+<form class="flex flex-col gap-space-md">
+<!-- Task Title (Required, showing Error State) -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-background flex justify-between" for="task-title">
+<span>Task Title <span class="text-error">*</span></span>
+</label>
+<div class="relative">
+<input class="w-full dense-input px-space-sm border border-error bg-error-container/10 rounded focus:outline-none focus:ring-2 focus:ring-error/20 focus:border-error font-body-md text-body-md text-on-background transition-shadow" id="task-title" placeholder="e.g., Q3 Infrastructure Audit" type="text" value=""/>
+<span class="material-symbols-outlined text-error absolute right-2 top-1.5 text-[18px]">error</span>
+</div>
+<span class="font-label-xs text-label-xs text-error flex items-center gap-1 mt-0.5">
+                            Title cannot be empty.
+                        </span>
+</div>
+<!-- Description -->
+<div class="flex flex-col gap-1.5 mt-space-xs">
+<label class="font-label-md text-label-md text-on-background" for="task-desc">Description</label>
+<textarea class="w-full p-space-sm border border-outline-variant rounded focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary font-body-sm text-body-sm text-on-background resize-none h-24 bg-surface-bright transition-shadow" id="task-desc" placeholder="Add functional details or acceptance criteria..."></textarea>
+</div>
+<!-- Layout: Two Columns for tighter density -->
+<div class="grid grid-cols-2 gap-space-md mt-space-xs">
+<!-- Status Dropdown -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-background" for="task-status">Status</label>
+<div class="relative">
+<select class="w-full dense-input pl-space-sm pr-8 border border-outline-variant rounded focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary font-body-md text-body-md text-on-background bg-surface-bright appearance-none transition-shadow cursor-pointer" id="task-status">
+<option selected="" value="active">Active</option>
+<option value="done">Done</option>
+<option value="archive">Archive</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-2 text-on-surface-variant pointer-events-none text-[16px]">expand_more</span>
+</div>
+</div>
+<!-- Priority Selection (Segmented Control style for high density) -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-background">Priority</label>
+<div class="flex h-[32px] rounded border border-outline-variant overflow-hidden bg-surface-bright">
+<label class="flex-1 flex items-center justify-center border-r border-outline-variant cursor-pointer hover:bg-surface-container-low transition-colors">
+<input class="sr-only peer" name="priority" type="radio" value="high"/>
+<span class="font-label-xs text-label-xs text-on-surface-variant peer-checked:text-tertiary peer-checked:font-bold">High</span>
+</label>
+<label class="flex-1 flex items-center justify-center border-r border-outline-variant cursor-pointer hover:bg-surface-container-low transition-colors bg-secondary-container/30">
+<input checked="" class="sr-only peer" name="priority" type="radio" value="med"/>
+<span class="font-label-xs text-label-xs text-on-background font-bold">Med</span>
+</label>
+<label class="flex-1 flex items-center justify-center cursor-pointer hover:bg-surface-container-low transition-colors">
+<input class="sr-only peer" name="priority" type="radio" value="low"/>
+<span class="font-label-xs text-label-xs text-on-surface-variant peer-checked:text-secondary peer-checked:font-bold">Low</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex justify-end gap-space-sm mt-space-lg pt-space-md border-t border-outline-variant/50">
+<button class="dense-input px-space-md rounded font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button">
+                            Cancel
+                        </button>
+<button class="dense-input px-space-md bg-primary text-on-primary rounded font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed" type="button">
+                            Save Changes
+                        </button>
+</div>
+</form>
+</section>
+</main>
+</div>
+</body></html>

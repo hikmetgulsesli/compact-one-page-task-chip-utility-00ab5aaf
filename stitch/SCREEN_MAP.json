@@ -1,0 +1,38 @@
+[
+  {
+    "screenId": "89b4ac3074134ae69e7d17b9b0ab82e0",
+    "name": "Short Editor - Compact One Page Task Chip Utility",
+    "type": "form",
+    "description": "Short Editor - Compact One Page Task Chip Utility screen",
+    "surfaceIds": [
+      "SURF_SHORT_EDITOR"
+    ]
+  },
+  {
+    "screenId": "da524dfff092420290e2e3596ebc44f5",
+    "name": "Settings and Preferences - Compact One Page Task Chip Utility",
+    "type": "settings",
+    "description": "Settings and Preferences - Compact One Page Task Chip Utility screen",
+    "surfaceIds": [
+      "SURF_SETTINGS_AND_PREFERENCES"
+    ]
+  },
+  {
+    "screenId": "9e8c707784d14442a4626ed107661f98",
+    "name": "Short Operations - Compact One Page Task Chip Utility",
+    "type": "app-screen",
+    "description": "Short Operations - Compact One Page Task Chip Utility screen",
+    "surfaceIds": [
+      "SURF_SHORT_OPERATIONS"
+    ]
+  },
+  {
+    "screenId": "7ee4ef616f824e34a52b50838e121ce2",
+    "name": "Empty and Error Recovery - Compact One Page Task Chip Utility",
+    "type": "error",
+    "description": "Empty and Error Recovery - Compact One Page Task Chip Utility screen",
+    "surfaceIds": [
+      "SURF_EMPTY_AND_ERROR_RECOVERY"
+    ]
+  }
+]

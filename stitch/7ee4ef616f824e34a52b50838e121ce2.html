@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TaskChip - Empty &amp; Error States</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#7b2600",
+                      "on-primary-container": "#c4d2ff",
+                      "on-tertiary-container": "#ffc6b2",
+                      "on-error": "#ffffff",
+                      "primary-container": "#0052cc",
+                      "outline": "#737685",
+                      "error-container": "#ffdad6",
+                      "surface-bright": "#faf9ff",
+                      "on-background": "#051a3e",
+                      "on-surface-variant": "#434654",
+                      "on-primary-fixed": "#001848",
+                      "surface-container-low": "#f1f3ff",
+                      "surface-tint": "#0c56d0",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-dim": "#ccdaff",
+                      "surface-container": "#e9edff",
+                      "on-secondary": "#ffffff",
+                      "secondary-container": "#cdddff",
+                      "on-tertiary-fixed": "#380d00",
+                      "surface-container-highest": "#d8e2ff",
+                      "tertiary-fixed": "#ffdbcf",
+                      "primary-fixed": "#dae2ff",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#812800",
+                      "inverse-on-surface": "#edf0ff",
+                      "surface": "#faf9ff",
+                      "tertiary-container": "#a33500",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#374763",
+                      "primary": "#003d9b",
+                      "secondary": "#4f5f7b",
+                      "surface-container-high": "#e1e8ff",
+                      "secondary-fixed": "#d6e3ff",
+                      "outline-variant": "#c3c6d6",
+                      "surface-variant": "#d8e2ff",
+                      "on-secondary-container": "#51617e",
+                      "primary-fixed-dim": "#b2c5ff",
+                      "tertiary-fixed-dim": "#ffb59b",
+                      "on-secondary-fixed": "#091c35",
+                      "background": "#faf9ff",
+                      "on-primary-fixed-variant": "#0040a2",
+                      "error": "#ba1a1a",
+                      "on-surface": "#051a3e",
+                      "inverse-surface": "#1d3054",
+                      "inverse-primary": "#b2c5ff",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#b7c7e8"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "sidebar-width": "240px",
+                      "space-xs": "0.25rem",
+                      "gutter": "0.75rem",
+                      "layout-margin": "1.25rem",
+                      "space-md": "1rem",
+                      "space-lg": "1.5rem",
+                      "space-sm": "0.5rem"
+              },
+              "fontFamily": {
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "label-xs": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-sm": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-xs": [
+                              "11px",
+                              {
+                                      "lineHeight": "12px",
+                                      "letterSpacing": "0.04em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "13px",
+                              {
+                                      "lineHeight": "18px",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        /* Custom scrollbar for dense feeling */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: theme('colors.surface'); 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.outline-variant'); 
+            border-radius: theme('borderRadius.DEFAULT');
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: theme('colors.outline'); 
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col md:flex-row font-body-md text-body-md">
+<!-- TopNavBar (Mobile Only) -->
+<nav class="md:hidden fixed top-0 left-0 w-full z-50 flex justify-between items-center px-layout-margin h-12 bg-surface-container-lowest border-b border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">widgets</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">TaskChip Utility</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button aria-label="Search" class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<button aria-label="Notifications" class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button aria-label="Account" class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined text-[20px]">account_circle</span>
+</button>
+</div>
+</nav>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full w-sidebar-width flex-col p-space-md z-40 bg-surface-container-low border-r border-outline-variant">
+<!-- Brand / Header -->
+<div class="flex items-center gap-space-md mb-8 px-space-xs">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">TaskChip</h1>
+<p class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider">Management Suite</p>
+</div>
+</div>
+<!-- Main Navigation -->
+<nav class="flex-1 flex flex-col gap-space-xs font-label-md text-label-md">
+<a class="flex items-center gap-space-sm bg-secondary-container text-on-secondary-container rounded-xl px-space-sm py-space-xs border-l-2 border-primary transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[18px]">assignment_turned_in</span>
+                Operations
+            </a>
+<a class="flex items-center gap-space-sm text-on-surface-variant hover:bg-surface-container-high rounded-xl px-space-sm py-space-xs transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-space-sm text-on-surface-variant hover:bg-surface-container-high rounded-xl px-space-sm py-space-xs transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+                Editor
+            </a>
+</nav>
+<!-- Footer Navigation -->
+<div class="mt-auto flex flex-col gap-space-xs font-label-md text-label-md pt-space-md border-t border-outline-variant">
+<a class="flex items-center gap-space-sm text-on-surface-variant hover:bg-surface-container-high rounded-xl px-space-sm py-space-xs transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[18px]">help</span>
+                Support
+            </a>
+<a class="flex items-center gap-space-sm text-on-surface-variant hover:bg-surface-container-high rounded-xl px-space-sm py-space-xs transition-all duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[18px]">archive</span>
+                Archive
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-sidebar-width pt-12 md:pt-0 p-layout-margin min-h-screen flex flex-col gap-space-lg">
+<!-- Header -->
+<header class="flex justify-between items-center pb-space-sm border-b border-outline-variant">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Operations Overview</h2>
+<button class="hidden md:flex h-8 bg-primary text-on-primary px-space-md items-center justify-center rounded-lg font-label-md text-label-md hover:bg-primary-fixed-variant transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[16px] mr-1">add</span>
+                 New Task
+             </button>
+</header>
+<!-- Bento Grid for States (Demonstrating different recovery scenarios) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter h-full pb-10">
+<!-- State 1: Empty List -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col items-center justify-center text-center h-[400px]">
+<div class="w-16 h-16 rounded-full bg-surface-container-low flex items-center justify-center mb-space-md text-primary">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'wght' 300;">inbox</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">No tasks yet</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-lg max-w-[200px]">
+                    Your workspace is clear. Start by creating a task to track your operations.
+                </p>
+<button class="h-8 bg-primary text-on-primary px-space-md items-center justify-center rounded-lg font-label-md text-label-md hover:bg-primary-fixed-variant transition-colors shadow-sm flex">
+                    Create First Task
+                </button>
+</div>
+<!-- State 2: Error State -->
+<div class="bg-error-container border border-error/20 rounded-xl p-space-lg flex flex-col items-center justify-center text-center h-[400px]">
+<div class="w-16 h-16 rounded-full bg-error/10 flex items-center justify-center mb-space-md text-error">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'wght' 300;">cloud_off</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-error-container mb-2">Failed to load tasks</h3>
+<p class="font-body-sm text-body-sm text-on-error-container/80 mb-space-lg max-w-[240px]">
+                    We couldn't connect to the server. Please check your connection and try again.
+                    <br/><span class="text-[10px] opacity-70 mt-2 block font-mono">ERR_CONN_TIMEOUT_504</span>
+</p>
+<button class="h-8 bg-error text-on-error px-space-md items-center justify-center rounded-lg font-label-md text-label-md hover:bg-error/90 transition-colors shadow-sm flex">
+<span class="material-symbols-outlined text-[16px] mr-1">refresh</span>
+                    Retry
+                </button>
+</div>
+<!-- State 3: No Search Results -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg flex flex-col items-center justify-center text-center h-[400px]">
+<div class="w-16 h-16 rounded-full bg-surface-container-low flex items-center justify-center mb-space-md text-secondary">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'wght' 300;">search_off</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">No matches for 'XYZ'</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-lg max-w-[200px]">
+                    We couldn't find any tasks matching your current search criteria or active filters.
+                </p>
+<button class="h-8 border border-outline text-on-surface px-space-md items-center justify-center rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors flex">
+                    Clear Filters
+                </button>
+</div>
+</div>
+</main>
+</body></html>
