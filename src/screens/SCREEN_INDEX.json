@@ -1,0 +1,435 @@
+[
+  {
+    "screenId": "89b4ac3074134ae69e7d17b9b0ab82e0",
+    "title": "Short Editor - Compact One Page Task Chip Utility",
+    "componentName": "ShortEditorCompactOnePageTaskChipUtility",
+    "file": "src/screens/ShortEditorCompactOnePageTaskChipUtility.tsx",
+    "buttons": 6,
+    "inputs": 5,
+    "links": 5,
+    "actions": [
+      {
+        "id": "menu-1",
+        "kind": "button",
+        "label": "Menu",
+        "index": 0
+      },
+      {
+        "id": "new-task-2",
+        "kind": "button",
+        "label": "New Task",
+        "index": 1
+      },
+      {
+        "id": "notifications-3",
+        "kind": "button",
+        "label": "Notifications",
+        "index": 2
+      },
+      {
+        "id": "account-circle-4",
+        "kind": "button",
+        "label": "Account Circle",
+        "index": 3
+      },
+      {
+        "id": "cancel-5",
+        "kind": "button",
+        "label": "Cancel",
+        "index": 4
+      },
+      {
+        "id": "save-changes-6",
+        "kind": "button",
+        "label": "Save Changes",
+        "index": 5
+      },
+      {
+        "id": "operations-1",
+        "kind": "link",
+        "label": "Operations",
+        "href": "#",
+        "index": 0
+      },
+      {
+        "id": "settings-2",
+        "kind": "link",
+        "label": "Settings",
+        "href": "#",
+        "index": 1
+      },
+      {
+        "id": "editor-3",
+        "kind": "link",
+        "label": "Editor",
+        "href": "#",
+        "index": 2
+      },
+      {
+        "id": "support-4",
+        "kind": "link",
+        "label": "Support",
+        "href": "#",
+        "index": 3
+      },
+      {
+        "id": "archive-5",
+        "kind": "link",
+        "label": "Archive",
+        "href": "#",
+        "index": 4
+      }
+    ]
+  },
+  {
+    "screenId": "da524dfff092420290e2e3596ebc44f5",
+    "title": "Settings and Preferences - Compact One Page Task Chip Utility",
+    "componentName": "SettingsAndPreferencesCompactOnePageTaskChipUtility",
+    "file": "src/screens/SettingsAndPreferencesCompactOnePageTaskChipUtility.tsx",
+    "buttons": 10,
+    "inputs": 3,
+    "links": 8,
+    "actions": [
+      {
+        "id": "notifications-1",
+        "kind": "button",
+        "label": "Notifications",
+        "index": 0
+      },
+      {
+        "id": "account-2",
+        "kind": "button",
+        "label": "Account",
+        "index": 1
+      },
+      {
+        "id": "delete-3",
+        "kind": "button",
+        "label": "Delete",
+        "index": 2
+      },
+      {
+        "id": "delete-4",
+        "kind": "button",
+        "label": "Delete",
+        "index": 3
+      },
+      {
+        "id": "add-new-filter-5",
+        "kind": "button",
+        "label": "Add New Filter",
+        "index": 4
+      },
+      {
+        "id": "export-6",
+        "kind": "button",
+        "label": "Export",
+        "index": 5
+      },
+      {
+        "id": "import-7",
+        "kind": "button",
+        "label": "Import",
+        "index": 6
+      },
+      {
+        "id": "clear-local-cache-8",
+        "kind": "button",
+        "label": "Clear Local Cache",
+        "index": 7
+      },
+      {
+        "id": "cancel-9",
+        "kind": "button",
+        "label": "Cancel",
+        "index": 8
+      },
+      {
+        "id": "save-preferences-10",
+        "kind": "button",
+        "label": "Save Preferences",
+        "index": 9
+      },
+      {
+        "id": "operations-1",
+        "kind": "link",
+        "label": "Operations",
+        "href": "#",
+        "index": 0
+      },
+      {
+        "id": "settings-2",
+        "kind": "link",
+        "label": "Settings",
+        "href": "#",
+        "index": 1
+      },
+      {
+        "id": "editor-3",
+        "kind": "link",
+        "label": "Editor",
+        "href": "#",
+        "index": 2
+      },
+      {
+        "id": "support-4",
+        "kind": "link",
+        "label": "Support",
+        "href": "#",
+        "index": 3
+      },
+      {
+        "id": "archive-5",
+        "kind": "link",
+        "label": "Archive",
+        "href": "#",
+        "index": 4
+      },
+      {
+        "id": "operations-6",
+        "kind": "link",
+        "label": "Operations",
+        "href": "#",
+        "index": 5
+      },
+      {
+        "id": "settings-7",
+        "kind": "link",
+        "label": "Settings",
+        "href": "#",
+        "index": 6
+      },
+      {
+        "id": "editor-8",
+        "kind": "link",
+        "label": "Editor",
+        "href": "#",
+        "index": 7
+      }
+    ]
+  },
+  {
+    "screenId": "9e8c707784d14442a4626ed107661f98",
+    "title": "Short Operations - Compact One Page Task Chip Utility",
+    "componentName": "ShortOperationsCompactOnePageTaskChipUtility",
+    "file": "src/screens/ShortOperationsCompactOnePageTaskChipUtility.tsx",
+    "buttons": 15,
+    "inputs": 1,
+    "links": 5,
+    "actions": [
+      {
+        "id": "new-task-1",
+        "kind": "button",
+        "label": "New Task",
+        "index": 0
+      },
+      {
+        "id": "notifications-2",
+        "kind": "button",
+        "label": "notifications",
+        "index": 1
+      },
+      {
+        "id": "account-circle-3",
+        "kind": "button",
+        "label": "account_circle",
+        "index": 2
+      },
+      {
+        "id": "active-4",
+        "kind": "button",
+        "label": "Active",
+        "index": 3
+      },
+      {
+        "id": "done-5",
+        "kind": "button",
+        "label": "Done",
+        "index": 4
+      },
+      {
+        "id": "archive-6",
+        "kind": "button",
+        "label": "Archive",
+        "index": 5
+      },
+      {
+        "id": "edit-7",
+        "kind": "button",
+        "label": "Edit",
+        "index": 6
+      },
+      {
+        "id": "close-8",
+        "kind": "button",
+        "label": "Close",
+        "index": 7
+      },
+      {
+        "id": "edit-9",
+        "kind": "button",
+        "label": "Edit",
+        "index": 8
+      },
+      {
+        "id": "close-10",
+        "kind": "button",
+        "label": "Close",
+        "index": 9
+      },
+      {
+        "id": "edit-11",
+        "kind": "button",
+        "label": "Edit",
+        "index": 10
+      },
+      {
+        "id": "close-12",
+        "kind": "button",
+        "label": "Close",
+        "index": 11
+      },
+      {
+        "id": "restore-13",
+        "kind": "button",
+        "label": "Restore",
+        "index": 12
+      },
+      {
+        "id": "chevron-left-14",
+        "kind": "button",
+        "label": "Chevron Left",
+        "index": 13
+      },
+      {
+        "id": "chevron-right-15",
+        "kind": "button",
+        "label": "Chevron Right",
+        "index": 14
+      },
+      {
+        "id": "operations-1",
+        "kind": "link",
+        "label": "Operations",
+        "href": "#",
+        "index": 0
+      },
+      {
+        "id": "settings-2",
+        "kind": "link",
+        "label": "Settings",
+        "href": "#",
+        "index": 1
+      },
+      {
+        "id": "editor-3",
+        "kind": "link",
+        "label": "Editor",
+        "href": "#",
+        "index": 2
+      },
+      {
+        "id": "support-4",
+        "kind": "link",
+        "label": "Support",
+        "href": "#",
+        "index": 3
+      },
+      {
+        "id": "archive-5",
+        "kind": "link",
+        "label": "Archive",
+        "href": "#",
+        "index": 4
+      }
+    ]
+  },
+  {
+    "screenId": "7ee4ef616f824e34a52b50838e121ce2",
+    "title": "Empty and Error Recovery - Compact One Page Task Chip Utility",
+    "componentName": "EmptyAndErrorRecoveryCompactOnePageTaskChipUtility",
+    "file": "src/screens/EmptyAndErrorRecoveryCompactOnePageTaskChipUtility.tsx",
+    "buttons": 7,
+    "inputs": 0,
+    "links": 5,
+    "actions": [
+      {
+        "id": "search-1",
+        "kind": "button",
+        "label": "Search",
+        "index": 0
+      },
+      {
+        "id": "notifications-2",
+        "kind": "button",
+        "label": "Notifications",
+        "index": 1
+      },
+      {
+        "id": "account-3",
+        "kind": "button",
+        "label": "Account",
+        "index": 2
+      },
+      {
+        "id": "new-task-4",
+        "kind": "button",
+        "label": "New Task",
+        "index": 3
+      },
+      {
+        "id": "create-first-task-5",
+        "kind": "button",
+        "label": "Create First Task",
+        "index": 4
+      },
+      {
+        "id": "retry-6",
+        "kind": "button",
+        "label": "Retry",
+        "index": 5
+      },
+      {
+        "id": "clear-filters-7",
+        "kind": "button",
+        "label": "Clear Filters",
+        "index": 6
+      },
+      {
+        "id": "operations-1",
+        "kind": "link",
+        "label": "Operations",
+        "href": "#",
+        "index": 0
+      },
+      {
+        "id": "settings-2",
+        "kind": "link",
+        "label": "Settings",
+        "href": "#",
+        "index": 1
+      },
+      {
+        "id": "editor-3",
+        "kind": "link",
+        "label": "Editor",
+        "href": "#",
+        "index": 2
+      },
+      {
+        "id": "support-4",
+        "kind": "link",
+        "label": "Support",
+        "href": "#",
+        "index": 3
+      },
+      {
+        "id": "archive-5",
+        "kind": "link",
+        "label": "Archive",
+        "href": "#",
+        "index": 4
+      }
+    ]
+  }
+]
